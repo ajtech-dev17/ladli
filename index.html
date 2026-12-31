@@ -74,13 +74,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(16px, env(safe-area-inset-top)) 14px calc(108px + env(safe-area-inset-bottom));
+      padding: max(8px, env(safe-area-inset-top)) 10px calc(92px + env(safe-area-inset-bottom));
       text-align: center;
     }
 
     @media (min-width: 640px) {
       .main-stage {
-        padding: 24px 20px 96px;
+        padding: 20px 20px 96px;
       }
     }
 
@@ -97,16 +97,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 18px;
-      margin-bottom: 14px;
+      padding: 4px 14px;
+      margin-bottom: 6px;
       border-radius: 999px;
       border: 1px solid rgba(249, 226, 155, 0.48);
       background: linear-gradient(90deg, rgba(158, 11, 34, 0.34), rgba(212, 175, 55, 0.16), rgba(158, 11, 34, 0.34));
       color: var(--gold-pale);
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       box-shadow: 0 0 20px rgba(212, 20, 58, 0.25);
     }
@@ -119,7 +119,7 @@
       flex-direction: column;
       align-items: center;
       width: 100%;
-      margin-bottom: 14px;
+      margin-bottom: 6px;
     }
 
     .year-lockup {
@@ -128,13 +128,13 @@
       justify-content: center;
       flex-wrap: nowrap;
       width: 100%;
-      min-height: clamp(164px, 45vw, 246px);
+      min-height: clamp(92px, 24vw, 170px);
       gap: 0;
       transition: gap 0.55s cubic-bezier(0.22, 1, 0.36, 1), min-height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .year-lockup.is-2027 {
-      min-height: clamp(82px, 22vw, 132px);
+      min-height: clamp(60px, 16vw, 112px);
       gap: clamp(3px, 1.4vw, 10px);
     }
 
@@ -181,9 +181,9 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      width: clamp(160px, 44vw, 240px);
-      height: clamp(160px, 44vw, 240px);
-      padding: 4px;
+      width: clamp(92px, 24vw, 170px);
+      height: clamp(92px, 24vw, 170px);
+      padding: 3px;
       margin: 0;
       border: none;
       border-radius: 50%;
@@ -271,17 +271,17 @@
     }
 
     .toggle-2027-btn {
-      margin-top: 10px;
-      min-height: 36px;
-      padding: 6px 16px;
+      margin-top: 6px;
+      min-height: 28px;
+      padding: 4px 13px;
       border-radius: 999px;
       border: 1px solid rgba(249, 226, 155, 0.45);
       background: linear-gradient(90deg, rgba(158, 11, 34, 0.34), rgba(212, 175, 55, 0.16), rgba(158, 11, 34, 0.34));
       color: var(--gold-pale);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       cursor: pointer;
       transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
@@ -304,8 +304,8 @@
       margin: 0;
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 700;
-      font-size: clamp(1.9rem, 6.8vw, 3rem);
-      line-height: 1.2;
+      font-size: clamp(1.25rem, 5.2vw, 2.3rem);
+      line-height: 1.15;
       background: linear-gradient(100deg, #fff4cf 0%, #f9e29b 30%, #d4af37 56%, #ff8fa3 82%, #f9e29b 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -314,18 +314,18 @@
     }
 
     .signature-line {
-      margin: 8px 0 16px;
+      margin: 4px 0 8px;
       font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(10.5px, 2.7vw, 12.5px);
+      font-size: clamp(9.5px, 2.4vw, 11.5px);
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--gold-light);
-      line-height: 1.5;
+      line-height: 1.3;
     }
 
     .signature-line span.dot {
       color: var(--ruby-soft);
-      margin: 0 7px;
+      margin: 0 6px;
     }
 
     /* =====================================================================
@@ -334,28 +334,28 @@
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
+      gap: 6px;
       width: 100%;
-      max-width: 420px;
-      margin: 0 auto 18px;
+      max-width: 390px;
+      margin: 0 auto 8px;
     }
 
     .cd-box {
-      padding: 10px 4px;
-      border-radius: 16px;
+      padding: 6px 2px;
+      border-radius: 12px;
       background: linear-gradient(160deg, rgba(42, 6, 16, 0.8), rgba(12, 3, 9, 0.86));
       border: 1px solid rgba(212, 175, 55, 0.36);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
     }
 
     .cd-num {
       display: block;
       font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(1.25rem, 4.6vw, 1.7rem);
+      font-size: clamp(1rem, 4vw, 1.45rem);
       font-weight: 700;
       color: var(--gold-light);
       font-variant-numeric: tabular-nums;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .cd-box:nth-child(even) .cd-num {
@@ -364,24 +364,24 @@
 
     .cd-label {
       display: block;
-      margin-top: 2px;
-      font-size: 9.5px;
+      margin-top: 1px;
+      font-size: 8.5px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: rgba(249, 226, 155, 0.78);
     }
 
     .midnight-banner {
       display: none;
-      margin: 0 auto 18px;
-      padding: 10px 24px;
+      margin: 0 auto 8px;
+      padding: 6px 18px;
       border-radius: 999px;
       border: 1px solid var(--gold-light);
       background: linear-gradient(135deg, rgba(158, 11, 34, 0.8), rgba(42, 6, 16, 0.9));
       color: var(--gold-pale);
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.1rem, 4vw, 1.35rem);
+      font-size: clamp(0.95rem, 3.6vw, 1.25rem);
       font-weight: 700;
       box-shadow: 0 0 26px rgba(249, 226, 155, 0.28);
     }
@@ -391,39 +391,39 @@
        ===================================================================== */
     .dua-card {
       width: 100%;
-      padding: 20px 18px;
-      border-radius: 24px;
+      padding: 12px 12px;
+      border-radius: 18px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 14px 36px rgba(0, 0, 0, 0.6),
         inset 0 1px 0 rgba(249, 226, 155, 0.2),
-        0 0 32px rgba(158, 11, 34, 0.18);
+        0 0 26px rgba(158, 11, 34, 0.18);
     }
 
     @media (min-width: 640px) {
       .dua-card {
-        padding: 26px 28px;
+        padding: 20px 24px;
       }
     }
 
     .dua-text {
       margin: 0;
-      font-size: clamp(13.5px, 3.6vw, 15.5px);
-      line-height: 1.8;
+      font-size: clamp(11px, 3vw, 14.5px);
+      line-height: 1.5;
       font-weight: 400;
       font-style: italic;
       color: var(--text-main);
     }
 
     .dua-signoff {
-      margin: 12px 0 0;
+      margin: 6px 0 0;
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
       font-weight: 600;
-      font-size: clamp(14.5px, 3.8vw, 16.5px);
+      font-size: clamp(12px, 3.2vw, 15px);
       color: #ff99ac;
     }
 
@@ -431,17 +431,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 16px;
-      padding: 8px 18px;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 5px 14px;
       border-radius: 999px;
       border: 1px solid rgba(249, 226, 155, 0.4);
       background: linear-gradient(90deg, rgba(158, 11, 34, 0.32), rgba(212, 175, 55, 0.16), rgba(158, 11, 34, 0.32));
       color: var(--gold-pale);
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       cursor: pointer;
       transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
@@ -466,21 +466,21 @@
        ===================================================================== */
     .gallery-section {
       width: 100%;
-      margin-top: 20px;
+      margin-top: 10px;
       text-align: center;
     }
 
     .gallery-heading {
-      margin: 0 0 12px;
+      margin: 0 0 8px;
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold-light);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       opacity: 0.92;
     }
 
@@ -538,8 +538,8 @@
     .photo-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 13px;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 11px;
       overflow: hidden;
       background: radial-gradient(circle at 50% 35%, #2a0610 0%, #070208 100%);
     }
@@ -704,17 +704,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin: 12px auto 0;
-      padding: 9px 20px;
+      gap: 6px;
+      margin: 8px auto 0;
+      padding: 6px 16px;
       border-radius: 999px;
       border: 1px solid rgba(249, 226, 155, 0.65);
       background: linear-gradient(115deg, rgba(212, 175, 55, 0.22), rgba(158, 11, 34, 0.52), rgba(212, 175, 55, 0.22));
       color: var(--gold-pale);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       cursor: pointer;
       box-shadow: 0 0 22px rgba(249, 226, 155, 0.22);
       transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -810,7 +810,7 @@
       left: 0;
       right: 0;
       z-index: 30;
-      padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+      padding: 6px 10px max(8px, env(safe-area-inset-bottom));
       background: linear-gradient(180deg, rgba(7, 2, 8, 0) 0%, rgba(7, 2, 8, 0.92) 40%, rgba(7, 2, 8, 0.98) 100%);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -821,7 +821,7 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 6px;
     }
 
     @media (min-width: 640px) {
@@ -832,20 +832,20 @@
     }
 
     .dock-btn {
-      min-height: 44px;
-      padding: 10px 10px;
+      min-height: 36px;
+      padding: 6px 8px;
       border-radius: 999px;
       border: 1px solid rgba(212, 175, 55, 0.42);
       background: linear-gradient(145deg, rgba(42, 6, 16, 0.9), rgba(18, 4, 10, 0.94));
       color: var(--gold-pale);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
       transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
