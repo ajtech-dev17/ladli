@@ -737,8 +737,11 @@
     </div>
   </nav>
 
-  <!-- Optional Local Islamic Nasheed Audio (Upload nasheed.mp3 alongside index.html) -->
-  <audio id="bgNasheed" src="nasheed.mp3" loop preload="none"></audio>
+  <!-- Optional Local Background Music (Upload music.mp3 alongside index.html) -->
+  <audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
+
+  <!-- Optional New Year Greeting Voice for 2027 Logo Tap (Upload happynewyear.mp3 alongside index.html) -->
+  <audio id="newYearVoice" src="happynewyear.mp3" preload="none"></audio>
 
   <!-- 1617 Magic Modal Overlay -->
   <div id="magicModal" role="dialog" aria-modal="true" aria-label="1617 Magic Message">
@@ -757,15 +760,28 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       /* ===================================================================
-         1. SAFE LOGO MISSING-FILE FALLBACK
+         3. BACKGROUND MUSIC (OPTIONAL music.mp3 + HIJAZ MAQAM AMBIENT FALLBACK)
          =================================================================== */
-      const medallionImg = document.getElementById('medallionImg');
-      const medallionMissing = document.getElementById('medallionMissing');
-      if (medallionImg && medallionMissing) {
-        medallionImg.addEventListener('error', () => {
-          medallionImg.style.display = 'none';
-          medallionMissing.style.display = 'flex';
-        });
+      let audioCtx = null;
+      let isAudioPlaying = false;
+      let usingCustomMusic = false;
+      let hijazLoopTimer = null;
+      let padGainNode = null;
+      let padOsc1 = null;
+      let padOsc2 = null;
+      const bgMusic = document.getElementById('bgMusic');
+      const newYearVoice = document.getElementById('newYearVoice');
+      const chimeBtn = document.getElementById('chimeBtn');
+      const chimeIcon = document.getElementById('chimeIcon');
+      const chimeLabel = document.getElementById('chimeLabel');
+
+      function updateAudioUI(playing) {
+        if (chimeBtn) {
+          chimeBtn.classList.toggle('is-playing', playing);
+          chimeBtn.setAttribute('aria-pressed', String(playing));
+        }
+        if (chimeIcon) chimeIcon.textContent = playing ? '🔇' : '🎵';
+        if (chimeLabel) chimeLabel.textContent = playing ? 'Sound Off' : 'Play Music';
       }
 
       /* ===================================================================
@@ -1030,30 +1046,6 @@
       resizeCanvas();
       animateSky();
 
-      /* ===================================================================
-         3. ISLAMIC AUDIO (OPTIONAL nasheed.mp3 + HIJAZ MAQAM AMBIENT FALLBACK)
-         =================================================================== */
-      let audioCtx = null;
-      let isAudioPlaying = false;
-      let usingNasheed = false;
-      let hijazLoopTimer = null;
-      let padGainNode = null;
-      let padOsc1 = null;
-      let padOsc2 = null;
-      const bgNasheed = document.getElementById('bgNasheed');
-      const chimeBtn = document.getElementById('chimeBtn');
-      const chimeIcon = document.getElementById('chimeIcon');
-      const chimeLabel = document.getElementById('chimeLabel');
-
-      function updateAudioUI(playing) {
-        if (chimeBtn) {
-          chimeBtn.classList.toggle('is-playing', playing);
-          chimeBtn.setAttribute('aria-pressed', String(playing));
-        }
-        if (chimeIcon) chimeIcon.textContent = playing ? '🔇' : '🕌';
-        if (chimeLabel) chimeLabel.textContent = playing ? 'Sound Off' : 'Islamic Tone';
-      }
-
       function ensureAudioCtx() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
@@ -1084,6 +1076,43 @@
           });
         } catch (err) {
           // Ignore blocked audio gracefully
+        }
+      }
+
+      function playNewYearGreeting() {
+        // First try custom happynewyear.mp3 if uploaded alongside index.html
+        if (newYearVoice) {
+          try {
+            newYearVoice.currentTime = 0;
+            const p = newYearVoice.play();
+            if (p !== undefined) {
+              p.catch(() => {
+                speakNewYearFallback();
+              });
+              return;
+            }
+          } catch (err) {
+            speakNewYearFallback();
+            return;
+          }
+        }
+        speakNewYearFallback();
+      }
+
+      function speakNewYearFallback() {
+        // Built-in browser voice fallback (no external file needed)
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance('Happy New Year, Alisha Madam! Naya Saal Mubarak Ho!');
+            msg.lang = 'en-US';
+            msg.rate = 0.92;
+            msg.pitch = 1.05;
+            msg.volume = 0.95;
+            window.speechSynthesis.speak(msg);
+          }
+        } catch (err) {
+          // Ignore if speech synthesis is unsupported
         }
       }
 
@@ -1124,7 +1153,7 @@
           let step = 0;
 
           function playNextNote() {
-            if (!isAudioPlaying || usingNasheed) return;
+            if (!isAudioPlaying || usingCustomMusic) return;
             try {
               const now = ctxA.currentTime;
               const freq = hijazScale[motif[step % motif.length]];
@@ -1195,13 +1224,13 @@
         }
       }
 
-      function toggleIslamicAudio() {
+      function toggleMusic() {
         if (isAudioPlaying) {
           isAudioPlaying = false;
-          if (bgNasheed) {
-            try { bgNasheed.pause(); } catch (err) {}
+          if (bgMusic) {
+            try { bgMusic.pause(); } catch (err) {}
           }
-          usingNasheed = false;
+          usingCustomMusic = false;
           stopHijazAmbient();
           updateAudioUI(false);
           return;
@@ -1210,26 +1239,26 @@
         isAudioPlaying = true;
         updateAudioUI(true);
 
-        if (bgNasheed) {
-          const playPromise = bgNasheed.play();
+        if (bgMusic) {
+          const playPromise = bgMusic.play();
           if (playPromise !== undefined) {
             playPromise
               .then(() => {
-                usingNasheed = true;
+                usingCustomMusic = true;
               })
               .catch(() => {
-                // nasheed.mp3 missing or failed to load -> seamless Hijaz Maqam ambient fallback
+                // music.mp3 missing or failed to load -> seamless Hijaz Maqam ambient fallback
                 if (isAudioPlaying) {
-                  usingNasheed = false;
+                  usingCustomMusic = false;
                   startHijazAmbient();
                 }
               });
           } else {
-            usingNasheed = false;
+            usingCustomMusic = false;
             startHijazAmbient();
           }
         } else {
-          usingNasheed = false;
+          usingCustomMusic = false;
           startHijazAmbient();
         }
       }
@@ -1289,6 +1318,7 @@
             launchFirework(cw * 0.75, ch * 0.24, 52, 1.15, ['#ff5c7c', '#d4143a', '#f9e29b']);
             spawnHeartsAndPetals(cw * 0.5, ch * 0.26, 36);
             playChime();
+            playNewYearGreeting();
           }
         }
 
@@ -1331,7 +1361,7 @@
         document.getElementById('grandFireworksBtn')?.addEventListener('click', (e) => { e.stopPropagation(); triggerGrandFireworks(); });
         document.getElementById('lanternBtn')?.addEventListener('click', (e) => { e.stopPropagation(); releaseLanterns(7); playChime(); });
         document.getElementById('magic1617Btn')?.addEventListener('click', (e) => { e.stopPropagation(); open1617Magic(); });
-        document.getElementById('chimeBtn')?.addEventListener('click', (e) => { e.stopPropagation(); toggleIslamicAudio(); });
+        document.getElementById('chimeBtn')?.addEventListener('click', (e) => { e.stopPropagation(); toggleMusic(); });
         if (modalCloseBtn) modalCloseBtn.addEventListener('click', (e) => { e.stopPropagation(); close1617Magic(); });
         if (magicModal) magicModal.addEventListener('click', close1617Magic);
 
