@@ -670,6 +670,137 @@
       color: var(--gold-pale);
     }
 
+    .photo-nav-btn {
+      position: absolute;
+      top: 44%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(249, 226, 155, 0.55);
+      background: rgba(18, 4, 10, 0.82);
+      color: var(--gold-pale);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .photo-nav-btn:hover {
+      border-color: var(--gold-light);
+      background: rgba(158, 11, 34, 0.72);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .photo-nav-prev { left: 16px; }
+    .photo-nav-next { right: 16px; }
+
+    /* Gift Envelope Button & Modal */
+    .gift-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px auto 0;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(249, 226, 155, 0.65);
+      background: linear-gradient(115deg, rgba(212, 175, 55, 0.22), rgba(158, 11, 34, 0.52), rgba(212, 175, 55, 0.22));
+      color: var(--gold-pale);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(249, 226, 155, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .gift-btn:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 28px rgba(249, 226, 155, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .gift-btn:active {
+      transform: scale(0.95);
+    }
+
+    #giftModal {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(7, 2, 8, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      cursor: pointer;
+    }
+
+    .gift-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 30px 24px 26px;
+      border-radius: 26px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(52, 9, 20, 0.97), rgba(12, 3, 9, 0.99));
+      border: 1.5px solid rgba(249, 226, 155, 0.72);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88), 0 0 46px rgba(249, 226, 155, 0.28);
+      cursor: default;
+      animation: giftPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes giftPop {
+      from { opacity: 0; transform: scale(0.86) translateY(16px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .gift-icon {
+      font-size: 42px;
+      line-height: 1;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 14px rgba(249, 226, 155, 0.5));
+    }
+
+    .gift-title {
+      margin: 0 0 12px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+    }
+
+    .gift-message {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(15px, 3.9vw, 17.5px);
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    /* Typewriter cursor */
+    .hero-title.typing::after {
+      content: '|';
+      color: var(--gold-light);
+      margin-left: 2px;
+      animation: blinkCursor 0.8s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
     /* =====================================================================
        7. FIXED BOTTOM DOCK (2x2 MOBILE / 1x4 DESKTOP)
        ===================================================================== */
@@ -927,6 +1058,12 @@
           <span class="ks-heart">♥ 1617 ∞</span>
           <span>17 FEB</span>
         </button>
+
+        <div>
+          <button type="button" id="openGiftBtn" class="gift-btn" aria-label="Open Your Secret Gift">
+            <span>🎁</span><span>Open Your Gift</span>
+          </button>
+        </div>
       </section>
 
       <!-- Royal 3-Photo Memories Gallery -->
@@ -1013,8 +1150,27 @@
   <div id="photoModal" role="dialog" aria-modal="true" aria-label="Photo Preview">
     <div class="photo-modal-dialog">
       <button type="button" id="photoModalClose" class="modal-close" aria-label="Close photo">×</button>
+      <button type="button" id="photoPrevBtn" class="photo-nav-btn photo-nav-prev" aria-label="Previous photo">‹</button>
+      <button type="button" id="photoNextBtn" class="photo-nav-btn photo-nav-next" aria-label="Next photo">›</button>
       <img id="photoModalImg" class="photo-modal-img" src="" alt="Special Memory" />
       <p id="photoModalCaption" class="photo-modal-caption"></p>
+      <p class="modal-hint">Tap anywhere to close</p>
+    </div>
+  </div>
+
+  <!-- Midnight Gift / Secret Envelope Modal -->
+  <div id="giftModal" role="dialog" aria-modal="true" aria-label="Secret New Year Gift">
+    <div class="gift-dialog">
+      <button type="button" id="giftModalClose" class="modal-close" aria-label="Close gift">×</button>
+      <div class="gift-icon">💌</div>
+      <h3 class="gift-title">For Alisha Madam</h3>
+      <p class="gift-message">
+        “Naye saal mein sab se khoobsurat tohfa aap ki muskurahat hai.
+        Dua hai ke 2027 aap ke liye har woh khushi lekar aaye jis ki aap haqdar hain —
+        aur In Sha Allah, aane wala har saal humare liye aur bhi khaas ho.
+        Naya Saal Mubarak Ho!”
+      </p>
+      <p class="modal-sign">— Hamesha Aap Ka, Mister Asad —</p>
       <p class="modal-hint">Tap anywhere to close</p>
     </div>
   </div>
@@ -1164,6 +1320,31 @@
       function animateSky() {
         if (!ctx) return;
         ctx.clearRect(0, 0, cw, ch);
+
+        // Soft glowing crescent moon in top-right sky
+        const moonX = cw - Math.min(90, cw * 0.14);
+        const moonY = Math.min(92, ch * 0.12);
+        const moonR = Math.min(28, Math.max(18, cw * 0.055));
+        ctx.save();
+        const moonGlow = ctx.createRadialGradient(moonX, moonY, moonR * 0.3, moonX, moonY, moonR * 3.1);
+        moonGlow.addColorStop(0, 'rgba(255, 244, 207, 0.28)');
+        moonGlow.addColorStop(0.5, 'rgba(249, 226, 155, 0.09)');
+        moonGlow.addColorStop(1, 'rgba(249, 226, 155, 0)');
+        ctx.fillStyle = moonGlow;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 3.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fff4cf';
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#0d0309';
+        ctx.beginPath();
+        ctx.arc(moonX - moonR * 0.36, moonY - moonR * 0.14, moonR * 0.88, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
 
         // Twinkling stars
         for (let i = 0; i < stars.length; i++) {
@@ -1527,6 +1708,7 @@
       /* ===================================================================
          4. LIVE COUNTDOWN TO JANUARY 1, 2027
          =================================================================== */
+      let midnightTriggered = false;
       try {
         const target = new Date('2027-01-01T00:00:00').getTime();
         const cdDays = document.getElementById('cdDays');
@@ -1541,6 +1723,13 @@
           if (diff <= 0) {
             if (countdownGrid) countdownGrid.style.display = 'none';
             if (midnightBanner) midnightBanner.style.display = 'inline-block';
+            if (!midnightTriggered) {
+              midnightTriggered = true;
+              triggerGrandFireworks();
+              releaseLanterns(9);
+              spawnHeartsAndPetals(cw * 0.5, ch * 0.32, 42);
+              playNewYearGreeting();
+            }
             return;
           }
           if (cdDays)  cdDays.textContent  = String(Math.floor(diff / 86400000)).padStart(2, '0');
@@ -1553,6 +1742,27 @@
         setInterval(updateCountdown, 1000);
       } catch (err) {
         console.warn('Countdown error:', err);
+      }
+
+      /* Typewriter effect for Hero Title */
+      try {
+        const heroTitle = document.querySelector('.hero-title');
+        if (heroTitle) {
+          const fullText = heroTitle.textContent.trim();
+          heroTitle.textContent = '';
+          heroTitle.classList.add('typing');
+          let charIdx = 0;
+          const typeTimer = setInterval(() => {
+            heroTitle.textContent += fullText.charAt(charIdx);
+            charIdx++;
+            if (charIdx >= fullText.length) {
+              clearInterval(typeTimer);
+              setTimeout(() => heroTitle.classList.remove('typing'), 1200);
+            }
+          }, 55);
+        }
+      } catch (err) {
+        console.warn('Typewriter error:', err);
       }
 
       /* ===================================================================
@@ -1594,21 +1804,18 @@
           bursts.forEach(([px, py, cnt, scl, dly]) => {
             setTimeout(() => launchFirework(cw * px, ch * py, cnt, scl), dly);
           });
-          playChime();
         }
 
-        function open1617Magic() {
-          launchFirework(cw * 0.24, ch * 0.26, 48, 1.1, ['#fff4cf', '#f9e29b', '#d4af37']);
-          launchFirework(cw * 0.76, ch * 0.26, 48, 1.1, ['#ff5c7c', '#d4143a', '#f9e29b']);
-          spawnHeartsAndPetals(cw * 0.5, ch * 0.44, 38);
+        function openMagicModal() {
+          if (!magicModal) return;
+          magicModal.style.display = 'flex';
+          spawnHeartsAndPetals(cw * 0.5, ch * 0.45, 32);
           playChime();
-
-          if (magicModal) magicModal.style.display = 'flex';
           if (modalTimer) clearTimeout(modalTimer);
-          modalTimer = setTimeout(close1617Magic, 6500);
+          modalTimer = setTimeout(closeMagicModal, 6000);
         }
 
-        function close1617Magic() {
+        function closeMagicModal() {
           if (magicModal) magicModal.style.display = 'none';
           if (modalTimer) {
             clearTimeout(modalTimer);
@@ -1616,47 +1823,84 @@
           }
         }
 
+        const grandFireworksBtn = document.getElementById('grandFireworksBtn');
+        const lanternBtn = document.getElementById('lanternBtn');
+        const magic1617Btn = document.getElementById('magic1617Btn');
+        const keepsakeBtn = document.getElementById('keepsakeBtn');
+
         if (medallionBtn) medallionBtn.addEventListener('click', (e) => { e.stopPropagation(); toggle2027(); });
         if (toggle2027Btn) toggle2027Btn.addEventListener('click', (e) => { e.stopPropagation(); toggle2027(); });
-        document.getElementById('keepsakeBtn')?.addEventListener('click', (e) => { e.stopPropagation(); open1617Magic(); });
-        document.getElementById('grandFireworksBtn')?.addEventListener('click', (e) => { e.stopPropagation(); triggerGrandFireworks(); });
-        document.getElementById('lanternBtn')?.addEventListener('click', (e) => { e.stopPropagation(); releaseLanterns(7); playChime(); });
-        document.getElementById('magic1617Btn')?.addEventListener('click', (e) => { e.stopPropagation(); open1617Magic(); });
-        document.getElementById('chimeBtn')?.addEventListener('click', (e) => { e.stopPropagation(); toggleMusic(); });
-        if (modalCloseBtn) modalCloseBtn.addEventListener('click', (e) => { e.stopPropagation(); close1617Magic(); });
-        if (magicModal) magicModal.addEventListener('click', close1617Magic);
+        if (grandFireworksBtn) grandFireworksBtn.addEventListener('click', (e) => { e.stopPropagation(); triggerGrandFireworks(); playChime(); });
+        if (lanternBtn) lanternBtn.addEventListener('click', (e) => { e.stopPropagation(); releaseLanterns(6); playChime(); });
+        if (magic1617Btn) magic1617Btn.addEventListener('click', (e) => { e.stopPropagation(); openMagicModal(); });
+        if (keepsakeBtn) keepsakeBtn.addEventListener('click', (e) => { e.stopPropagation(); openMagicModal(); });
+        if (chimeBtn) chimeBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMusic(); });
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', (e) => { e.stopPropagation(); closeMagicModal(); });
+        if (magicModal) magicModal.addEventListener('click', closeMagicModal);
 
-        // Photo Lightbox Popup logic for PNG gallery
+        // Photo Lightbox Popup logic for PNG gallery with Next / Prev slideshow
         const photoModal = document.getElementById('photoModal');
         const photoModalImg = document.getElementById('photoModalImg');
         const photoModalCaption = document.getElementById('photoModalCaption');
         const photoModalClose = document.getElementById('photoModalClose');
+        const photoPrevBtn = document.getElementById('photoPrevBtn');
+        const photoNextBtn = document.getElementById('photoNextBtn');
+        const galleryCards = Array.from(document.querySelectorAll('.photo-card'));
+        let currentPhotoIndex = 0;
+
+        function showPhotoAt(index) {
+          if (!galleryCards.length) return;
+          currentPhotoIndex = (index + galleryCards.length) % galleryCards.length;
+          const card = galleryCards[currentPhotoIndex];
+          const img = card.querySelector('img');
+          const cap = card.querySelector('.photo-caption');
+          if (!img || img.style.display === 'none') return;
+          if (photoModalImg) {
+            photoModalImg.src = img.getAttribute('src') || '';
+            photoModalImg.alt = img.getAttribute('alt') || 'Special Memory';
+          }
+          if (photoModalCaption) photoModalCaption.textContent = cap ? cap.textContent : '';
+          if (photoModal) photoModal.style.display = 'flex';
+        }
 
         function closePhotoModal() {
           if (photoModal) photoModal.style.display = 'none';
         }
 
-        document.querySelectorAll('.photo-card').forEach((card) => {
+        galleryCards.forEach((card, idx) => {
           card.addEventListener('click', (e) => {
             e.stopPropagation();
-            const img = card.querySelector('img');
-            const cap = card.querySelector('.photo-caption');
-            if (!img || img.style.display === 'none') return;
-            if (photoModalImg) {
-              photoModalImg.src = img.getAttribute('src') || '';
-              photoModalImg.alt = img.getAttribute('alt') || 'Special Memory';
-            }
-            if (photoModalCaption) photoModalCaption.textContent = cap ? cap.textContent : '';
-            if (photoModal) photoModal.style.display = 'flex';
+            showPhotoAt(idx);
           });
         });
 
+        if (photoPrevBtn) photoPrevBtn.addEventListener('click', (e) => { e.stopPropagation(); showPhotoAt(currentPhotoIndex - 1); });
+        if (photoNextBtn) photoNextBtn.addEventListener('click', (e) => { e.stopPropagation(); showPhotoAt(currentPhotoIndex + 1); });
         if (photoModalClose) photoModalClose.addEventListener('click', (e) => { e.stopPropagation(); closePhotoModal(); });
         if (photoModal) photoModal.addEventListener('click', closePhotoModal);
 
+        // Midnight Gift / Secret Envelope Modal
+        const openGiftBtn = document.getElementById('openGiftBtn');
+        const giftModal = document.getElementById('giftModal');
+        const giftModalClose = document.getElementById('giftModalClose');
+
+        function openGiftModal() {
+          spawnHeartsAndPetals(cw * 0.5, ch * 0.48, 34);
+          playChime();
+          if (giftModal) giftModal.style.display = 'flex';
+        }
+
+        function closeGiftModal() {
+          if (giftModal) giftModal.style.display = 'none';
+        }
+
+        if (openGiftBtn) openGiftBtn.addEventListener('click', (e) => { e.stopPropagation(); openGiftModal(); });
+        if (giftModalClose) giftModalClose.addEventListener('click', (e) => { e.stopPropagation(); closeGiftModal(); });
+        if (giftModal) giftModal.addEventListener('click', closeGiftModal);
+
         // Tap anywhere on background to launch fireworks
         document.addEventListener('click', (e) => {
-          if (e.target.closest('button') || e.target.closest('#magicModal') || e.target.closest('#photoModal') || e.target.closest('.photo-card')) return;
+          if (e.target.closest('button') || e.target.closest('#magicModal') || e.target.closest('#photoModal') || e.target.closest('#giftModal') || e.target.closest('.photo-card')) return;
           launchFirework(e.clientX, e.clientY, 40, 1.0);
         });
       } catch (err) {
