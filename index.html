@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Naya Saal Mubarak Ho, Madam Alisha — 1617</title>
+  <title>Naya Saal Mubarak Ho, Alisha Madam — 1617</title>
 
   <!-- Google Fonts: Playfair Display, Cinzel & Plus Jakarta Sans (with safe fallbacks) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -462,6 +462,157 @@
     }
 
     /* =====================================================================
+       6B. ROYAL 3-PHOTO MEMORIES GALLERY (photo1.jpg, photo2.jpg, photo3.jpg)
+       ===================================================================== */
+    .gallery-section {
+      width: 100%;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .gallery-heading {
+      margin: 0 0 12px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.92;
+    }
+
+    .gallery-heading::before,
+    .gallery-heading::after {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(249, 226, 155, 0.7));
+    }
+
+    .gallery-heading::after {
+      background: linear-gradient(90deg, rgba(249, 226, 155, 0.7), transparent);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 420px) {
+      .gallery-grid {
+        gap: 8px;
+      }
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 4px;
+      background: linear-gradient(145deg, rgba(249, 226, 155, 0.65), rgba(158, 11, 34, 0.55), rgba(212, 175, 55, 0.4));
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.55),
+        0 0 18px rgba(212, 20, 58, 0.16);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .photo-card:nth-child(2) {
+      transform: translateY(-6px);
+    }
+
+    .photo-card:hover,
+    .photo-card:active {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(249, 226, 155, 0.34);
+      z-index: 2;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 13px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #2a0610 0%, #070208 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.06);
+    }
+
+    .photo-fav-badge {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(158, 11, 34, 0.9), rgba(212, 175, 55, 0.92));
+      color: #fff4cf;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .photo-caption {
+      margin: 6px 2px 3px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(10.5px, 2.7vw, 12px);
+      color: var(--gold-pale);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      text-align: center;
+      color: var(--gold-light);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      line-height: 1.3;
+    }
+
+    .photo-placeholder strong {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+      color: var(--gold-pale);
+    }
+
+    /* =====================================================================
        7. FIXED BOTTOM DOCK (2x2 MOBILE / 1x4 DESKTOP)
        ===================================================================== */
     .bottom-dock {
@@ -671,7 +822,7 @@
       </div>
 
       <!-- Hero Title -->
-      <h1 class="hero-title">Naya Saal Mubarak Ho, Madam Alisha !</h1>
+      <h1 class="hero-title">Naya Saal Mubarak Ho, Alisha Madam!</h1>
 
       <!-- Signature Line -->
       <p class="signature-line">
@@ -704,12 +855,12 @@
 
       <!-- Glassmorphism Dua Card -->
       <section class="dua-card" aria-label="New Year Dua">
-       <p class="dua-text">
-          “Ya Allah, 2027 Ko Alisha Madam 🐥 Ke Liye Rehmat, Barkat, Sehat Aur
+        <p class="dua-text">
+          “Ya Allah, 2027 Ko Alisha Madam Ke Liye Rehmat, Barkat, Sehat Aur
           La-Mehdood Khushiyon Ka Saal Bana De. In Ki Har Jaiz Dua Qubool Farma,
           In Ki Muskurahat Ko Hamesha Qaim Rakh, Aur In Sha Allah, Aane Wale Waqt Mein
           Hum Dono Ke Naseeb Mein Sukoon, Mohabbat Aur Hamesha Ka Khubsurat Saath
-          Likh De. Ameen, Summa Ameen!”🤲🥰
+          Likh De. Ameen, Summa Ameen!”
         </p>
         <p class="dua-signoff">— Hamesha Aap Ka, Mister Asad</p>
 
@@ -718,6 +869,46 @@
           <span class="ks-heart">♥ 1617 ∞</span>
           <span>17 FEB</span>
         </button>
+      </section>
+
+      <!-- Royal 3-Photo Memories Gallery -->
+      <section class="gallery-section" aria-label="Special Memories Gallery">
+        <h2 class="gallery-heading">✦ Special Memories ✦</h2>
+        <div class="gallery-grid">
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="photo1.png" alt="Bachpan Ki Masoomiyat" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="photo-placeholder">
+                <strong>01</strong>
+                <span>photo1.png</span>
+              </div>
+            </div>
+            <p class="photo-caption">Bachpan Ki Masoomiyat</p>
+          </div>
+
+          <div class="photo-card">
+            <span class="photo-fav-badge">★ Favourite</span>
+            <div class="photo-frame">
+              <img src="photo2.png" alt="Meri Favourite Abaya Look" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="photo-placeholder">
+                <strong>02</strong>
+                <span>photo2.png</span>
+              </div>
+            </div>
+            <p class="photo-caption">Haya &amp; Grace ♥</p>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="photo3.png" alt="Noor-e-Fitrat" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="photo-placeholder">
+                <strong>03</strong>
+                <span>photo3.png</span>
+              </div>
+            </div>
+            <p class="photo-caption">Noor-e-Fitrat</p>
+          </div>
+        </div>
       </section>
     </div>
   </main>
